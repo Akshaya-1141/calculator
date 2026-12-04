@@ -1,11 +1,17 @@
 pipeline {
     agent any
+<<<<<<< HEAD
     
+=======
+>>>>>>> 64cbf952f007b7200065936dd7fea6d2b7850153
     tools{
 		jdk 'JDK 25'
 		maven 'Maven-3.10'
 	}
+<<<<<<< HEAD
 
+=======
+>>>>>>> 64cbf952f007b7200065936dd7fea6d2b7850153
     stages {
         stage('SCM Synchronization') {
             steps {
