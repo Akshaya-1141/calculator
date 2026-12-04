@@ -1,41 +1,43 @@
 pipeline {
     agent any
-<<<<<<< HEAD
-    
-=======
->>>>>>> 64cbf952f007b7200065936dd7fea6d2b7850153
-    tools{
-		jdk 'JDK 25'
-		maven 'Maven-3.10'
-	}
-<<<<<<< HEAD
 
-=======
->>>>>>> 64cbf952f007b7200065936dd7fea6d2b7850153
+    tools {
+        jdk 'JDK 25'
+        maven 'Maven-3.10'
+    }
+
     stages {
         stage('SCM Synchronization') {
             steps {
-                echo '📥 Pulling latest code changes from Git repository...'
+                echo 'Fetching source code from GitHub'
                 checkout scm
             }
         }
 
         stage('Static Verification') {
             steps {
-                echo '🔍 Checking Maven project layout rules...'
+                echo 'Validating Maven project'
                 bat 'mvn validate'
             }
         }
 
         stage('Compilation & Automated Testing') {
             steps {
-                echo '⚙️ Compiling class layers and verifying test logic stability...'
+                echo 'Compiling and executing JUnit tests'
                 bat 'mvn clean package'
             }
             post {
                 always {
-                    echo '📊 Publishing Unit Test trends to Jenkins Dashboard...'
                     junit '**/target/surefire-reports/*.xml'
+                }
+            }
+        }
+
+        stage('SonarQube Analysis') {
+            steps {
+                echo 'Starting SonarQube analysis'
+                withSonarQubeEnv('SonarQube-Local') {
+                    bat 'mvn sonar:sonar'
                 }
             }
         }
@@ -43,10 +45,10 @@ pipeline {
 
     post {
         success {
-            echo '✅ CI pipeline executed successfulllllllllyyyyyyyyyyyyyyyyyyyyyyy'
+            echo 'Build and SonarQube analysis completed!'
         }
         failure {
-            echo '❌ CI Pipeline broken oppssssssss!!!!!'
+            echo 'Pipeline failed. Check Console Output.'
         }
     }
 }
